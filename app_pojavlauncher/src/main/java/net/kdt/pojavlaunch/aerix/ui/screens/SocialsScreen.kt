@@ -686,7 +686,7 @@ private fun SocialSignIn(activity: FragmentActivity) {
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_aerix_mark),
+                            painter = painterResource(R.drawable.flashclient_mark),
                             contentDescription = null,
                             tint = Color.Unspecified,
                             modifier = Modifier.size(24.dp)
