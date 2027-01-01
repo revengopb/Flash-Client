@@ -76,11 +76,10 @@ object AerixGuideState {
 fun rememberGuideSteps(): List<GuideStep> {
     // The strings are resolved here, in the composable, and handed to the plain list below: a
     // stringResource call cannot live inside a remember lambda.
-    val appName = stringResource(R.string.app_name)
     return listOf(
         GuideStep(
             anchor = null,
-            title = stringResource(R.string.aerix_guide_welcome_title, appName),
+            title = stringResource(R.string.aerix_guide_welcome_title),
             body = stringResource(R.string.aerix_guide_welcome_body)
         ),
         GuideStep(
