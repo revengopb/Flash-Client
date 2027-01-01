@@ -18,8 +18,13 @@ import android.view.Surface
 import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
+import android.view.Gravity
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.graphics.Typeface
 import androidx.annotation.RawRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -140,6 +145,56 @@ class AerixIntroController(
             )
         )
 
+        // Keep the MP4 intro, but cover its baked-in branding with the FlashClient splash.
+        val brandingOverlay = FrameLayout(activity).apply {
+            setBackgroundColor(Color.BLACK)
+            isClickable = false
+        }
+        val brandingContent = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(28), dp(24), dp(28), dp(24))
+        }
+        val brandIcon = ImageView(activity).apply {
+            setImageResource(R.mipmap.ic_launcher_foreground)
+            contentDescription = "FlashClient"
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        brandingContent.addView(
+            brandIcon,
+            LinearLayout.LayoutParams(dp(116), dp(116))
+        )
+        val brandName = TextView(activity).apply {
+            text = "FlashClient"
+            setTextColor(Color.WHITE)
+            textSize = 21f
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            letterSpacing = 0.08f
+            gravity = Gravity.CENTER
+        }
+        brandingContent.addView(
+            brandName,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(14) }
+        )
+        brandingOverlay.addView(
+            brandingContent,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        )
+        introContainer.addView(
+            brandingOverlay,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
         introContainer.addOnLayoutChangeListener { _, left, top, right, bottom, oldL, oldT, oldR, oldB ->
             if ((right - left) != (oldR - oldL) || (bottom - top) != (oldB - oldT)) {
                 applyCenterCropTransform()
@@ -168,6 +223,9 @@ class AerixIntroController(
         // Safety deadline in case SurfaceTexture creation or prepareAsync stalls on an unusual device.
         handler.postDelayed(watchdogRunnable, STARTUP_WATCHDOG_MS)
     }
+
+    private fun dp(value: Int): Int =
+        (value * activity.resources.displayMetrics.density + 0.5f).toInt()
 
     private fun fallbackToCompat(surfaceTexture: SurfaceTexture) {
         if (cleanedUp || finishing || fallbackAttempted) {
