@@ -125,9 +125,9 @@ object AerixContribution {
         ContributionMember(
             id = "revengop",
             name = "RevengOp",
-            role = "Developer",
-            title = "Launcher developer",
-            roleColor = coOwnerBlue,
+            role = "Owner",
+            title = "Launcher owner & developer",
+            roleColor = ownerRed,
             logoRes = R.drawable.aerix_contrib_fire,
             duties = listOf(
                 "Runs the launcher's social presence and announcements.",
