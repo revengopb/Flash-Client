@@ -224,9 +224,9 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customDebug
-            resValue "string", "app_name", "FlashClient (Debug)"
-            resValue "string", "app_short_name", "FlashClient (Debug)"
-            resValue "string", "aerix_app_label", "FlashClient (Debug)"
+            resValue "string", "app_name", "FlashClient"
+            resValue "string", "app_short_name", "FlashClient"
+            resValue "string", "aerix_app_label", "FlashClient"
             resValue 'string', 'application_package', 'net.al.aerixlauncher.debug'
             resValue 'string', 'storageProviderAuthorities', 'net.al.aerixlauncher.scoped.gamefolder.debug'
         }
