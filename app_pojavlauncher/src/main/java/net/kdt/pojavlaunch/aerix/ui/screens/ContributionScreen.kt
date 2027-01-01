@@ -95,10 +95,10 @@ object AerixContribution {
 
     val members: List<ContributionMember> = listOf(
         ContributionMember(
-            id = "entitybrian",
-            name = "Entitybrian",
+            id = "yousaf",
+            name = "Yousaf",
             role = "Owner",
-            title = "Developer / Programmer",
+            title = "Runtime and renderer manager",
             roleColor = ownerRed,
             logoRes = R.drawable.aerix_contrib_owner,
             duties = listOf(
@@ -109,11 +109,11 @@ object AerixContribution {
             )
         ),
         ContributionMember(
-            id = "zerx-mc",
-            name = "Zerx-mc",
-            role = "Co-owner",
+            id = "ltmate",
+            name = "LTmate",
+            role = "owner",
             title = "Runtime and renderer manager",
-            roleColor = coOwnerBlue,
+            roleColor = ownerRed,
             logoRes = R.drawable.aerix_contrib_zerx,
             duties = listOf(
                 "Keeps the renderers working: Proton, Emesis and the bundled GL backends.",
@@ -123,11 +123,11 @@ object AerixContribution {
             )
         ),
         ContributionMember(
-            id = "fire-playz",
-            name = "Fire playz",
-            role = "Co-owner",
-            title = "Social and online manager",
-            roleColor = coOwnerBlue,
+            id = "revengop",
+            name = "RevengOp",
+            role = "devloper",
+            title = "launcher devloper",
+            roleColor = devloperAqua,
             logoRes = R.drawable.aerix_contrib_fire,
             duties = listOf(
                 "Runs the launcher's social presence and announcements.",
