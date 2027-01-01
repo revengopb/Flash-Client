@@ -179,10 +179,10 @@ fun AerixNavigationRail(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_aerix_mark),
+                            painter = painterResource(R.drawable.flashclient_mark),
                             contentDescription = "Aerix",
                             tint = Color.Unspecified,
-                            modifier = Modifier.size(if (compactRail) 20.dp else 24.dp)
+                            modifier = Modifier.size(if (compactRail) 16.dp else 20.dp)
                         )
                     }
                     if (expandedRail) {
