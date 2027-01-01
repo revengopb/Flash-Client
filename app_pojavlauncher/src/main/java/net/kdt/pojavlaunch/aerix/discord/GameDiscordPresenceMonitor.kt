@@ -165,7 +165,7 @@ internal object GameDiscordPresenceMonitor {
                 instance?.modpackSource.equals("curseforge", ignoreCase = true) ||
                 instance?.modpackSource.equals("aerix", ignoreCase = true) ||
                 !instance?.modpackIconUrl.isNullOrBlank() -> instance?.name?.takeIf { it.isNotBlank() }
-            instance?.isAerixClient == true -> "Aerix Client"
+            instance?.isAerixClient == true -> "FlashClient"
             !instance?.fastClientVersion.isNullOrBlank() -> "FastClient"
             else -> null
         }
