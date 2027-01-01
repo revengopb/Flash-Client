@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/ic_aerix_mark"
-    android:inset="18%" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- FlashClient white F mark -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M29,31 C29,27.7 31.7,25 35,25 H79 V39 H45 V49 H72 V63 H45 V84 H29 Z" />
+    <!-- Red Santa hat -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M37,27 C45,13 59,8 76,12 C67,17 62,24 60,33 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M35,25 C46,18 62,17 76,22 L73,31 C60,26 47,27 37,33 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M75,9 C79,9 82,12 82,16 C82,20 79,23 75,23 C71,23 68,20 68,16 C68,12 71,9 75,9 Z" />
+</vector>
