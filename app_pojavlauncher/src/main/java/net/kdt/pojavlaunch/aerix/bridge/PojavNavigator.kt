@@ -100,7 +100,7 @@ object PojavNavigator {
 
     fun openWebsite(activity: FragmentActivity) = openUrl(activity, Tools.URL_HOME)
 
-    const val DISCORD_INVITE = "https://discord.gg/RS7q9KaCm6"
+    const val DISCORD_INVITE = "https://discord.gg/9Tr3CB8bE9"
 
     fun openDiscord(activity: FragmentActivity) = openUrl(activity, DISCORD_INVITE)
 
