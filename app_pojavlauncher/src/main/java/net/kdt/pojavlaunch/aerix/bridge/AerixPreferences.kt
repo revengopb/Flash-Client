@@ -102,6 +102,7 @@ object AerixPreferences {
     const val KEY_DISCORD_APP_ID = "aerixDiscordAppId"
     /** Switch in-game Rich Presence to Minecraft's verified catalog ID so clicking opens its Game Profile. */
     const val KEY_DISCORD_GAME_PROFILE_MODE = "aerixDiscordGameProfileMode"
+    const val KEY_FLASHCLIENT_PRESENCE_MIGRATED = "flashClientPresenceMigrated"
     /** Attach modpack art, clickable info URLs, and action buttons to Discord Rich Presence cards. */
     const val KEY_DISCORD_CLICKABLE_LINKS = "aerixDiscordClickableLinks"
 
@@ -221,8 +222,8 @@ object AerixPreferences {
     var discordAppId by mutableStateOf("")
         private set
 
-    /** True to switch in-game Rich Presence to Minecraft's verified Discord Game Profile ID. */
-    var discordGameProfileMode by mutableStateOf(true)
+    /** Keep the custom FlashClient Discord application visible while Minecraft is running. */
+    var discordGameProfileMode by mutableStateOf(false)
         private set
 
     /** True to attach modpack art, clickable info URLs, and action buttons to Rich Presence cards. */
@@ -277,7 +278,12 @@ object AerixPreferences {
         pinnedJson = p.getString(KEY_PINNED_INSTANCES, "[]") ?: "[]"
         discordPresenceEnabled = p.getBoolean(KEY_DISCORD_PRESENCE, true)
         discordAppId = p.getString(KEY_DISCORD_APP_ID, "") ?: ""
-        discordGameProfileMode = p.getBoolean(KEY_DISCORD_GAME_PROFILE_MODE, true)
+        val presenceMigrationDone = p.getBoolean(KEY_FLASHCLIENT_PRESENCE_MIGRATED, false)
+        if (!presenceMigrationDone) {
+            p.edit().putBoolean(KEY_DISCORD_GAME_PROFILE_MODE, false)
+                .putBoolean(KEY_FLASHCLIENT_PRESENCE_MIGRATED, true).apply()
+        }
+        discordGameProfileMode = p.getBoolean(KEY_DISCORD_GAME_PROFILE_MODE, false)
         discordClickableLinks = p.getBoolean(KEY_DISCORD_CLICKABLE_LINKS, true)
     }
 
