@@ -74,10 +74,10 @@ object AerixDiscordPresence {
     private const val MAX_ASSET_URL_LEN = 256
 
     /** Official clickable destinations & artwork for Aerix Rich Presence cards. */
-    const val AERIX_WEBSITE_URL = "https://entitybrian69-bit.github.io/Aerix-launcher/"
-    const val AERIX_DISCORD_URL = "https://discord.gg/RS7q9KaCm6"
+    const val AERIX_WEBSITE_URL = "https://flashclient.dpdns.org/"
+    const val AERIX_DISCORD_URL = "https://discord.gg/9Tr3CB8bE9"
     const val AERIX_LOGO_URL =
-        "https://raw.githubusercontent.com/entitybrian69-bit/Aerix-launcher/4a3b1c37a8d4838eaa5cb8933610db7fb6efdec5/assets/aerix-logo.png"
+        "https://raw.githubusercontent.com/revengopb/Flash-Client/v3_openjdk/app_pojavlauncher/src/main/res/drawable-nodpi/ic_aerix_mark.png"
 
     /** Verified Discord catalog IDs for Minecraft's native Game Profile sheet. */
     const val MINECRAFT_PRIMARY_APP_ID = 1402418491272986635L
@@ -1630,13 +1630,13 @@ object AerixDiscordPresence {
         const val MUSICS = "Listening to music"
         const val DISCOVER = "Browsing versions"
         const val CREATE_INSTANCE = "Creating an instance"
-        const val MODPACKS = "Browsing Aerix modpacks"
+        const val MODPACKS = "Browsing FlashClient modpacks"
         const val SETTINGS = "In settings"
         const val ACCOUNTS = "Managing accounts"
         const val FILES = "In the file browser"
         const val ABOUT = "Reading about the launcher"
         const val SOCIALS = "Chatting in Socials"
-        const val AERIX_CLIENT = "Configuring Aerix Client 1.16.5"
+        const val AERIX_CLIENT = "Configuring FlashClient"
         const val GENERIC = "Browsing"
 
         fun stateFor(section: String?): String = when (section?.uppercase()) {
@@ -1664,7 +1664,7 @@ object AerixDiscordPresence {
  * setup. A user can still override it in Settings → Launcher; blank means "use this".
  */
 object AerixDiscordApp {
-    const val DEFAULT_APPLICATION_ID = "1563812135744839771"
+    const val DEFAULT_APPLICATION_ID = "1588080264742051873"
 }
 
 /**
