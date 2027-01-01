@@ -57,7 +57,7 @@ import java.util.UUID
  *      (`1402418491272986635`, with automatic cascade fallback to `356875570916753438` and then
  *      Aerix's ID `1563812135744839771` if a mobile client rejects external catalog IDs) so
  *      tapping the card on Discord opens Minecraft's native full-screen Game Profile sheet while
- *      displaying `"via Aerix Launcher"` and the Aerix badge.
+ *      displaying `"via FlashClient"` and the Aerix badge.
  * 3. **Exit cleanup**:
  *    - Keeps launcher (and backgrounded game) Rich Presence alive for a 5-minute grace period
  *      when switching apps so Discord still shows `"In the launcher"` after stepping away for a
@@ -77,7 +77,7 @@ object AerixDiscordPresence {
     const val AERIX_WEBSITE_URL = "https://flashclient.dpdns.org/"
     const val AERIX_DISCORD_URL = "https://discord.gg/9Tr3CB8bE9"
     const val AERIX_LOGO_URL =
-        "https://raw.githubusercontent.com/revengopb/Flash-Client/v3_openjdk/app_pojavlauncher/src/main/res/drawable-nodpi/ic_aerix_mark.png"
+        "https://raw.githubusercontent.com/revengopb/Flash-Client/v3_openjdk/app_pojavlauncher/src/main/res/drawable/flashclient_mark.png"
 
     /** Verified Discord catalog IDs for Minecraft's native Game Profile sheet. */
     const val MINECRAFT_PRIMARY_APP_ID = 1402418491272986635L
@@ -1404,7 +1404,7 @@ object AerixDiscordPresence {
         val usingMinecraftProfile = isMinecraftCatalogId(connectedAppId)
         val clickable = AerixPreferences.discordClickableLinks
 
-        val cardName = if (usingMinecraftProfile) "Minecraft" else "Aerix Launcher"
+        val cardName = if (usingMinecraftProfile) "Minecraft" else "FlashClient"
         // status_display_type: 0 = Name ("Playing Minecraft"), 2 = Details ("In the launcher" / "Playing Minecraft 1.21")
         val statusDisplayType = if (usingMinecraftProfile) 0 else 2
         val effectiveDetails = if (usingMinecraftProfile && !details.contains("Aerix", ignoreCase = true)) {
@@ -1466,7 +1466,7 @@ object AerixDiscordPresence {
                     assets.put("small_text", "$stackCaption · via Aerix Launcher".take(128))
                 } else {
                     assets.put("small_image", AERIX_LOGO_URL)
-                    assets.put("small_text", "Aerix Launcher · $stackCaption".take(128))
+                    assets.put("small_text", "FlashClient · $stackCaption".take(128))
                 }
             }
             validPackIcon != null -> {
@@ -1478,13 +1478,13 @@ object AerixDiscordPresence {
             else -> {
                 assets.put("large_image", AERIX_LOGO_URL)
                 assets.put("large_text", if (usingMinecraftProfile) {
-                    "Aerix Launcher · $stackCaption".take(128)
+                    "FlashClient · $stackCaption".take(128)
                 } else {
-                    "Aerix Launcher — Official Website & Info"
+                    "FlashClient — Official Website & Info"
                 })
                 if (usingMinecraftProfile) {
                     assets.put("small_image", AERIX_LOGO_URL)
-                    assets.put("small_text", "Powered by Aerix Launcher")
+                    assets.put("small_text", "Powered by FlashClient")
                 }
             }
         }
@@ -1507,12 +1507,12 @@ object AerixDiscordPresence {
                 val buttons = JSONArray()
                     .put(
                         JSONObject()
-                            .put("label", "About Aerix Launcher")
+                            .put("label", "About FlashClient")
                             .put("url", AERIX_WEBSITE_URL)
                     )
                     .put(
                         JSONObject()
-                            .put("label", "Join Aerix Discord")
+                            .put("label", "Join FlashClient Discord")
                             .put("url", AERIX_DISCORD_URL)
                     )
                 activity.put("buttons", buttons)
@@ -1659,7 +1659,7 @@ object AerixDiscordPresence {
 
 /**
  * The Discord application the presence is published under, registered once for the project as
- * "Aerix Launcher" (Developer Portal → New Application). Its name is the title on the card, so it
+ * "FlashClient" (Developer Portal → New Application). Its name is the title on the card, so it
  * has to be this application and not a per-user one: every install shows the same card with no
  * setup. A user can still override it in Settings → Launcher; blank means "use this".
  */
