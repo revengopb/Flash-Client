@@ -647,7 +647,7 @@ Your original layout is kept unchanged. Continue importing?</string>
     <string name="aerix_guide_welcome_title">Welcome to FlashClient</string>
     <string name="aerix_guide_welcome_body">A short tour of the four places you will use most. Tap anywhere to move on; it will not show again.</string>
     <string name="aerix_guide_create_title">Create an instance</string>
-    <string name="aerix_guide_create_body">Every world starts here: pick a Minecraft version, name it, and Aerix sets up the rest. Vanilla or modded, it is the same button.</string>
+    <string name="aerix_guide_create_body">Every world starts here: pick a Minecraft version, name it, and FlashClient sets up the rest. Vanilla or modded, it is the same button.</string>
     <string name="aerix_guide_library_title">Your library</string>
     <string name="aerix_guide_library_body">All your instances live here. Tap one to select it, hold it to edit the version, mods and renderer for that instance only.</string>
     <string name="aerix_guide_play_title">Pick, then play</string>
