@@ -60,8 +60,8 @@ fun ClientHubScreen(activity: FragmentActivity, page: ClientOwnerPage, onPageCha
                         verticalAlignment = Alignment.Top
                     ) {
                         OwnerCard(
-                            photo = R.drawable.client_owner_sahil,
-                            label = "Aerix client",
+                            photo = R.mipmap.ic_launcher,
+                            label = "Flash Client",
                             onClick = { onPageChange(ClientOwnerPage.SAHIL) },
                             modifier = Modifier.weight(1f)
                         )
