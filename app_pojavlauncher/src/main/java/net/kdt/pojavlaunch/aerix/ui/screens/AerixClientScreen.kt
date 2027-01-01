@@ -50,7 +50,7 @@ import net.kdt.pojavlaunch.aerix.theme.AerixSolidTheme
 import net.kdt.pojavlaunch.instances.Instances
 
 /**
- * Minimal Liquid Glass `Aerix Client` Sidebar Tab:
+ * Minimal Liquid Glass `FlashClient` Sidebar Tab:
  * Transparent backdrop over the launcher's live wallpaper, showing ONLY `Aerix Client`
  * and Liquid Glass client version download / launch cards below it.
  */
@@ -67,7 +67,7 @@ fun AerixClientScreen(activity: FragmentActivity, onBack: () -> Unit) {
     val accent = AerixSurface.accent
 
     AerixPage(
-        title = "Aerix Client",
+        title = "Flash Client",
         subtitle = null,
         trailing = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
