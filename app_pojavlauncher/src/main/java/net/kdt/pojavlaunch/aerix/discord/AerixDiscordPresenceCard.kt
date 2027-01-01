@@ -111,7 +111,7 @@ fun DiscordPresenceSettingsCard() {
         MiraiSwitchSettingsCard(
             position = CardPosition.Top,
             title = "Discord Rich Presence",
-            summary = "Show what you are doing in Aerix Launcher on your Discord profile, " +
+            summary = "Show what you are doing in FlashClient on your Discord profile, " +
                 "staying visible for a few minutes after you leave the app and clearing when you close the game.",
             checked = enabled,
             onCheckedChange = { on ->
@@ -127,11 +127,9 @@ fun DiscordPresenceSettingsCard() {
 
         MiraiSwitchSettingsCard(
             position = CardPosition.Middle,
-            title = "Official Minecraft Game Profile in-game",
-            summary = "Hybrid mode: shows the clickable Aerix Launcher card while in the launcher, " +
-                "and switches to Minecraft's verified Discord ID while playing so tapping your " +
-                "presence opens Minecraft's official full Game Profile sheet (\u201Cvia Aerix Launcher\u201D). " +
-                "Turn off to keep \u201CAerix Launcher\u201D as the card title everywhere.",
+            title = "Show FlashClient while playing",
+            summary = "Keep your FlashClient Discord application visible while Minecraft is running. " +
+                "When disabled, Discord may show Minecraft's own game profile instead.",
             checked = gameProfileMode,
             enabled = enabled,
             onCheckedChange = { on ->
@@ -174,9 +172,8 @@ fun DiscordPresenceSettingsCard() {
         MiraiTextInputSettingsCard(
             value = appId,
             title = "Discord application ID",
-            summary = "Already set to the Aerix Launcher application, so nothing has to be done here. " +
-                "Fill this in only to publish under a custom Discord application ID.",
-            label = "Built in: 1563812135744839771 — override if you know why",
+            summary = "FlashClient Discord application ID. This is used automatically for your game status.",
+            label = "FlashClient application: 1588080264742051873",
             position = CardPosition.Bottom,
             onValueChange = { raw ->
                 val clean = raw.filter { it.isDigit() }.take(20)
@@ -200,14 +197,14 @@ private fun DiscordRichPresenceLivePreview(
     val accent = AerixThemeManager.currentAccent()
     val usingOfficialMcProfile = previewInGame && gameProfileMode
 
-    val cardHeader = if (usingOfficialMcProfile) "Playing a game" else "Playing Aerix Launcher"
+    val cardHeader = if (usingOfficialMcProfile) "Playing a game" else "Playing FlashClient"
     val titleLine = when {
         usingOfficialMcProfile -> "Minecraft"
         previewInGame -> "Playing on Hypixel · Mx Boost"
         else -> "In the launcher"
     }
     val detailsLine = when {
-        usingOfficialMcProfile -> "Playing on Hypixel · Mx Boost · via Aerix Launcher"
+        usingOfficialMcProfile -> "Playing on Hypixel · Mx Boost · via FlashClient"
         previewInGame -> "mc.hypixel.net · Fabric 1.21.1 · 48 mods"
         else -> "Browsing the dashboard"
     }
